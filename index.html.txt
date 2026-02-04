@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO: 검색 엔진 최적화 (네이버, 구글 검색 노출용) -->
+    <meta name="description" content="중리특수강 - 경남 함안군 특수강 정밀 절단 및 CNC 가공 전문. SM, SCM, SKD 등 다양한 강종 보유.">
+    <meta name="keywords" content="중리특수강, 특수강절단, CNC가공, 함안특수강, 철판절단, 환봉절단, 경남특수강">
+    <meta property="og:title" content="중리특수강 | 정밀 절단 및 가공 전문">
+    <meta property="og:description" content="규격부터 비규격까지, 특수강 가공의 모든 것.">
+    <meta property="og:type" content="website">
+    
+    <title>중리특수강 | Jungri Steel - 특수강 절단 및 가공 전문</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+        .section-padding {
+            padding: 80px 20px;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        .video-container iframe, .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 280px;
+            background-color: #1e3a8a;
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 20px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 40px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 40px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 40px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        /* Floating Kakao Button */
+        .kakao-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+        .kakao-float:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Toast Notification -->
+    <div id="toast">문의가 성공적으로 전달되었습니다!<br>최대한 빨리 연락드리겠습니다.</div>
+
+    <!-- Kakao Floating Button (사장님 링크로 수정 필요) -->
+    <a href="https://open.kakao.com/o/sYOUR_LINK" target="_blank" class="kakao-float flex flex-col items-center">
+        <div class="bg-[#FEE500] p-4 rounded-full shadow-xl flex items-center justify-center">
+            <svg class="w-8 h-8 text-[#3c1e1e]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.477 3 2 6.48 2 10.791c0 2.744 1.83 5.148 4.568 6.551l-1.157 4.23c-.116.425.378.775.722.544l4.986-3.32c.288.028.58.044.876.044 5.523 0 10-3.48 10-7.791S17.523 3 12 3z"/>
+            </svg>
+        </div>
+        <span class="bg-white px-2 py-1 rounded-md text-[10px] font-bold mt-2 shadow-sm border border-gray-100">실시간 채팅상담</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl font-bold tracking-tighter text-blue-900">중리특수강</span>
+                <span class="text-sm font-medium text-gray-400">JUNGRI STEEL</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#processing" class="hover:text-blue-600 transition">절단/가공</a>
+                <a href="#materials" class="hover:text-blue-600 transition">취급품목</a>
+                <a href="#contact" class="hover:text-blue-600 transition">문의하기</a>
+            </div>
+            <!-- 모바일용 긴급 연락처 -->
+            <a href="tel:010-XXXX-XXXX" class="md:hidden text-blue-900 font-bold underline text-sm">전화상담</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient h-screen flex items-center justify-center text-white text-center px-4 pt-20">
+        <div>
+            <h2 class="text-xl md:text-2xl font-light mb-4 tracking-widest">대한민국 함안군 특수강 전문기업</h2>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">규격부터 비규격까지<br><span class="text-blue-400">정밀 절단 및 가공</span>의 모든 것</h1>
+            <p class="text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto opacity-90">
+                최신 레이저 및 CNC 설비 보유. 철판, 환봉 정밀 절단.<br>SM, SCM, SNCM, SKD 등 다양한 특수강 소재 상시 재고 보유.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold transition shadow-lg text-lg">견적 상담 신청</a>
+                <a href="https://open.kakao.com/o/sYOUR_LINK" target="_blank" class="bg-[#FEE500] text-[#3c1e1e] px-8 py-4 rounded-full font-bold transition shadow-lg text-lg flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C6.477 3 2 6.48 2 10.791c0 2.744 1.83 5.148 4.568 6.551l-1.157 4.23c-.116.425.378.775.722.544l4.986-3.32c.288.028.58.044.876.044 5.523 0 10-3.48 10-7.791S17.523 3 12 3z"/></svg>
+                    카톡 실시간 상담
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 가공 섹션 (동일) -->
+    <section id="processing" class="section-padding max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h3 class="text-blue-600 font-bold tracking-widest uppercase mb-2">Capabilities</h3>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900">정밀 절단 및 가공 프로세스</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="rounded-2xl overflow-hidden shadow-2xl">
+                <div class="video-container">
+                    <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&q=80&w=800" alt="절단 기계" class="opacity-60 object-cover w-full h-full">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center bg-black/40 p-6 rounded-2xl backdrop-blur-sm border border-white/20">
+                            <svg class="w-16 h-16 text-white mb-4 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path></svg>
+                            <p class="text-white font-bold text-lg">기계 가공 시연 영상</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-8">
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl font-black">01</div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">맞춤형 CNC 절단</h4>
+                        <p class="text-gray-600 leading-relaxed">정밀한 도면 해석을 통한 최적의 절단 솔루션 제공.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl font-black">02</div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">환봉 및 다양한 규격 대응</h4>
+                        <p class="text-gray-600 leading-relaxed">소량부터 대량까지 mm 단위의 정밀 절단.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl font-black">03</div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">철저한 검수 및 납기</h4>
+                        <p class="text-gray-600 leading-relaxed">최상의 품질과 정확한 납기일 준수.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 소재 섹션 (동일) -->
+    <section id="materials" class="section-padding bg-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-blue-600 font-bold tracking-widest uppercase mb-2">Specialty Materials</h3>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">취급 강종 안내</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h4 class="text-blue-700 font-bold text-lg mb-2 underline decoration-blue-200 underline-offset-4">구조용강</h4>
+                    <p class="text-xl font-extrabold text-gray-900 mb-2">SM / SCM 계열</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h4 class="text-blue-700 font-bold text-lg mb-2 underline decoration-blue-200 underline-offset-4">합금 및 베어링</h4>
+                    <p class="text-xl font-extrabold text-gray-900 mb-2">SNCM / SUJ2</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h4 class="text-blue-700 font-bold text-lg mb-2 underline decoration-blue-200 underline-offset-4">금형 및 질화강</h4>
+                    <p class="text-xl font-extrabold text-gray-900 mb-2">SKD11 / SACM645</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h4 class="text-blue-700 font-bold text-lg mb-2 underline decoration-blue-200 underline-offset-4">유럽 규격 소재</h4>
+                    <p class="text-xl font-extrabold text-gray-900 mb-2">15CrNi6 / 16MnCr5</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding max-w-7xl mx-auto">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-100 flex flex-col lg:flex-row">
+            <!-- 정보 -->
+            <div class="p-10 lg:p-16 lg:w-2/5 bg-blue-900 text-white">
+                <h2 class="text-3xl font-bold mb-4 italic">Jungri Steel</h2>
+                <div class="space-y-8 mt-10">
+                    <div>
+                        <p class="text-sm text-blue-300 mb-1">본사/사업소</p>
+                        <p class="text-lg font-medium">경상남도 함안군 법수면 강주4길 43</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-blue-300 mb-1">대표번호</p>
+                        <p class="text-xl font-bold text-blue-400">010-XXXX-XXXX</p>
+                    </div>
+                </div>
+                <div class="mt-12 p-6 bg-blue-800 rounded-2xl border border-blue-700">
+                    <a href="https://open.kakao.com/o/sYOUR_LINK" target="_blank" class="flex items-center justify-center gap-2 bg-[#FEE500] text-[#3c1e1e] py-3 rounded-xl font-bold hover:opacity-90 transition">
+                        카톡으로 즉시 견적 문의
+                    </a>
+                </div>
+            </div>
+
+            <!-- 폼 -->
+            <div class="p-10 lg:p-16 lg:w-3/5">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-2">이메일 문의</h3>
+                <form id="contact-form" class="space-y-5">
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <input type="text" id="user_name" required name="from_name" class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl" placeholder="업체명 / 성함">
+                        <input type="tel" id="user_contact" required name="contact_number" class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl" placeholder="연락처">
+                    </div>
+                    <textarea id="message" required name="message" class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl h-40" placeholder="문의 상세 내용"></textarea>
+                    <button type="submit" id="submit-btn" class="w-full bg-blue-900 text-white py-5 rounded-xl font-bold text-lg flex items-center justify-center">
+                        <span id="btn-text">신청 메일 보내기</span>
+                        <div id="loader" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin ml-3"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-16 px-4">
+        <div class="max-w-7xl mx-auto text-center md:text-left">
+            <h2 class="text-white text-2xl font-black mb-4">중리특수강</h2>
+            <p class="text-sm">경상남도 함안군 법수면 강주4길 43 | 대표: 홍길동 | 사업자번호: XXX-XX-XXXXX</p>
+            <p class="text-xs mt-6 opacity-50">© 2024 Jungri Steel. Powered by GitHub Pages.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- EmailJS 연동 설정 ---
+        // 1. https://www.emailjs.com/ 가입
+        // 2. 아래 "YOUR_PUBLIC_KEY"를 사장님의 계정 Public Key로 변경
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); 
+        })();
+
+        // 폼 전송 이벤트
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const loader = document.getElementById('loader');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            btnText.textContent = "전송 중...";
+            loader.classList.remove('hidden');
+
+            // 실제 서비스 시 아래 YOUR_SERVICE_ID와 YOUR_TEMPLATE_ID를 채운 후 주석 해제하세요
+            /*
+            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+                .then(function() {
+                    showSuccess();
+                }, function(error) {
+                    alert("오류가 발생했습니다. 카카오톡으로 문의해주세요.");
+                    resetButton();
+                });
+            */
+
+            // 테스트용 시뮬레이션 (EmailJS 연동 전까지)
+            setTimeout(showSuccess, 1500);
+        });
+
+        function showSuccess() {
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+            contactForm.reset();
+            resetButton();
+        }
+
+        function resetButton() {
+            submitBtn.disabled = false;
+            btnText.textContent = "신청 메일 보내기";
+            loader.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
